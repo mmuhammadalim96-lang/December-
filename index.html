@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>December | Neck Deep</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #020407;
+  color: white;
+  font-family: monospace;
+}
+
+/* Background cinematic */
+.background {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      #172238,
+      #05080e 65%,
+      #000
+    );
+}
+
+/* Efek cahaya */
+.glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: #0077ff;
+  filter: blur(150px);
+  opacity: 0.15;
+  top: 30%;
+  left: 20%;
+}
+
+/* Area tulisan */
+.editor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 88%;
+  transform: translate(-50%, -50%) rotate(-4deg);
+}
+
+/* Lirik */
+#lyrics {
+  font-size: clamp(20px, 5.5vw, 38px);
+  line-height: 1.7;
+  color: #00bfff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-shadow:
+    0 0 10px #00bfff50,
+    0 0 30px #0088ff30;
+}
+
+/* Kursor */
+.cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  background: #b5faff;
+  vertical-align: middle;
+  animation: blink 0.7s infinite;
+  box-shadow: 0 0 15px #00eaff;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Overlay gelap */
+.overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      transparent 15%,
+      #000000c9 100%
+    );
+}
+
+/* Judul */
+.title {
+  position: fixed;
+  top: 30px;
+  width: 100%;
+  text-align: center;
+  color: #75849a;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+/* Kontrol musik */
+.controls {
+  position: fixed;
+  bottom: 35px;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+}
+
+button {
+  padding: 14px 25px;
+  border: 1px solid #ffffff30;
+  border-radius: 30px;
+  background: #ffffff12;
+  color: #dceaff;
+  font-family: monospace;
+  letter-spacing: 2px;
+  backdrop-filter: blur(10px);
+}
+
+button:active {
+  background: #ffffff30;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="glow"></div>
+
+<div class="title">
+  DECEMBER // NECK DEEP
+</div>
+
+<div class="editor">
+  <span id="lyrics"></span><span class="cursor"></span>
+</div>
+
+<div class="overlay"></div>
+
+<div class="controls">
+  <button id="playButton" onclick="startMusic()">
+    ▶ PLAY DECEMBER
+  </button>
+</div>
+
+<!-- File musik -->
+<audio id="music" src="December.mp3"></audio>
+
+<script>
+
+// Lirik yang kamu kirim
+const lyrics = `Pain is never permanent, but tonight it's killing me
+I hope you get your ballroom floor
+Your perfect house with rose red doors
+I'm the last thing you'd remember
+It's been a long, lonely December
+I wish I'd known that less is more
+But I was passed out on the floor
+And that's the last thing I remember
+It's been a long, lonely December`;
+
+// Pengaturan animasi
+const textElement = document.getElementById("lyrics");
+const music = document.getElementById("music");
+const playButton = document.getElementById("playButton");
+
+let index = 0;
+let started = false;
+
+// Kecepatan mengetik
+const typingSpeed = 90;
+
+// Jeda setelah satu baris
+const linePause = 300;
+
+// Animasi ketikan
+function typeWriter() {
+
+  if (index >= lyrics.length) {
+    return;
+  }
+
+  const character = lyrics.charAt(index);
+
+  textElement.textContent += character;
+
+  index++;
+
+  // Jeda saat ganti baris
+  if (character === "\n") {
+    typingTimer = setTimeout(
+      typeWriter,
+      linePause
+    );
+  } else {
+    typingTimer = setTimeout(
+      typeWriter,
+      typingSpeed
+    );
+  }
+}
+
+// Mulai musik dan ketikan
+async function startMusic() {
+
+  if (!started) {
+    started = true;
+
+    typeWriter();
+  }
+
+  if (music.paused) {
+    try {
+      await music.play();
+      playButton.textContent = "❚❚ PAUSE";
+    } catch (error) {
+      alert(
+        "Masukkan file december.mp3 ke folder yang sama dengan index.html"
+      );
+    }
+  } else {
+    music.pause();
+    playButton.textContent = "▶ PLAY DECEMBER";
+  }
+}
+
+</script>
+
+</body>
+</html>
